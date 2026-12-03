@@ -1,6 +1,6 @@
 pipeline {
     // El resto de pipelines del entorno usan 'agent any'. Con un agente docker
-    // (image 'mcr.microsoft.com/dotnet/sdk:8.0') Jenkins no lo aprovisionaba y
+    // (image 'mcr.microsoft.com/dotnet/sdk:10.0') Jenkins no lo aprovisionaba y
     // el build fallaba sin nodo ni workspace:
     //   MissingContextVariableException: Required context class hudson.FilePath
     //   is missing ... surround the step with a step that provides this, such as: node
@@ -45,7 +45,7 @@ pipeline {
 
         NUGET_OFFICIAL      = "https://api.nuget.org/v3/index.json"
         MIN_COVERAGE        = "93"
-        DOTNET_CHANNEL      = "8.0"
+        DOTNET_CHANNEL      = "10.0"
     }
 
     options {
@@ -65,7 +65,7 @@ pipeline {
             steps {
                 // 1) libicu: sin el, cualquier binario .NET aborta con
                 //    "Couldn't find a valid ICU package installed on the system".
-                // 2) SDK 8: se reutiliza si ya esta, si no se instala en $HOME/.dotnet.
+                // 2) SDK 10: se reutiliza si ya esta, si no se instala en $HOME/.dotnet.
                 // 3) .ci-env: variables que los demas stages cargan con '. ./.ci-env'
                 //    (cada sh de Jenkins arranca en un shell nuevo).
                 sh '''
@@ -90,11 +90,11 @@ pipeline {
                         export PATH="$DOTNET_ROOT:$PATH"
                     fi
 
-                    HAS_SDK8=0
-                    if [ "$ICU_OK" = "1" ] && command -v dotnet >/dev/null 2>&1 && dotnet --list-sdks 2>/dev/null | grep -q '^8\\.'; then
-                        HAS_SDK8=1
+                    HAS_SDK10=0
+                    if [ "$ICU_OK" = "1" ] && command -v dotnet >/dev/null 2>&1 && dotnet --list-sdks 2>/dev/null | grep -q '^10\\.'; then
+                        HAS_SDK10=1
                     fi
-                    if [ "$HAS_SDK8" = "0" ]; then
+                    if [ "$HAS_SDK10" = "0" ]; then
                         echo "==> Instalando .NET SDK ${DOTNET_CHANNEL} en $HOME/.dotnet ..."
                         curl -sSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
                         bash /tmp/dotnet-install.sh --channel "$DOTNET_CHANNEL" --install-dir "$HOME/.dotnet" --no-path

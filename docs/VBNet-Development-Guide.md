@@ -8,7 +8,7 @@ seguridad de `backend-node20`: rutas bajo `/api`, JWT HS256 y rol `admin` en esc
 
 ## 2) Prerrequisitos
 
-- .NET SDK (versión 8.0 o superior)
+- .NET SDK (versión 10.0 o superior)
 - Visual Studio 2022/2023 o Visual Studio Code
 - MySQL/MariaDB disponible
 - Git (opcional)

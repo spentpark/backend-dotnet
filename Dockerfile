@@ -1,6 +1,6 @@
 # ---------- Stage 1: build ----------
-# Use the official .NET 8.0 SDK image to build the app
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+# Use the official .NET 10.0 SDK image to build the app
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
 # Set the working directory
 WORKDIR /src
@@ -22,8 +22,8 @@ RUN dotnet build BackendVBNet.vbproj -c Release -o /app/build --no-restore
 RUN dotnet publish BackendVBNet.vbproj -c Release -o /app/publish --no-restore
 
 # ---------- Stage 2: runtime ----------
-# Use the official .NET 8.0 runtime image for the final stage
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+# Use the official .NET 10.0 runtime image for the final stage
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 
 # Set the working directory
 WORKDIR /app
@@ -57,7 +57,7 @@ ENV ASPNETCORE_URLS=http://+:5000 \
 RUN mkdir -p /home/app/.aspnet/DataProtection-Keys \
     && chown -R app:app /home/app/.aspnet
 
-# Run as the non-root "app" user that ships in the .NET 8 Linux images
+# Run as the non-root "app" user that ships in the .NET 10 Linux images
 # (UID 1654) instead of the default root user. This is what silences the
 # "This image runs with 'root' or 'containerAdministrator' as the default user"
 # warning (hadolint DL3002 / image scanners), and limits the blast radius if

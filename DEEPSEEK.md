@@ -4,12 +4,12 @@ Contexto de instrucciones para agentes que trabajen en este repositorio.
 
 ## 1. Visión general
 
-API REST de catálogo de videojuegos escrita en **Visual Basic .NET sobre ASP.NET Core 8**.
+API REST de catálogo de videojuegos escrita en **Visual Basic .NET sobre ASP.NET Core 10**.
 Expone los **mismos endpoints que `backend-node20`** (bajo `/api`) y aplica **la misma
 seguridad**: JWT HS256 (secreto/`issuer`/`audience` compartidos con `backend-node20` y
 `rss-game-node`), rol `admin` en escrituras, cabeceras tipo Helmet, CORS con allowlist,
 cuerpo JSON de 10 kb, rate limiting y errores JSON. Persiste en **MySQL/MariaDB** con
-**EF Core 8 + Pomelo** y documenta con Swagger en `/api-docs`.
+**EF Core 9 + Pomelo** y documenta con Swagger en `/api-docs`.
 
 - La aplicación escucha en el puerto **5000** (su puerto original; el backend Node usa 3000).
 - El frontend [`frontend-csharp`](../frontend-csharp) consume este backend con los mismos
@@ -19,13 +19,13 @@ cuerpo JSON de 10 kb, rate limiting y errores JSON. Persiste en **MySQL/MariaDB*
 
 | Componente | Versión / tecnología |
 |---|---|
-| Runtime | .NET 8.0 (`net8.0`) |
+| Runtime | .NET 10.0 (`net10.0`) |
 | Lenguaje | Visual Basic .NET (`BackendVBNet.vbproj`) |
 | Web | ASP.NET Core MVC / `ControllerBase` |
-| ORM | EF Core 8.0 + `Pomelo.EntityFrameworkCore.MySql` 8.0 |
-| Auth | `Microsoft.AspNetCore.Authentication.JwtBearer` 8.0 + `BCrypt.Net-Next` 4.0 |
-| Documentación | Swashbuckle.AspNetCore 7.0 (`/api-docs`, `/api-docs.json`) |
-| Tests | xUnit 2.4.2, Moq 4.20, EF Core InMemory, `Microsoft.AspNetCore.Mvc.Testing` |
+| ORM | EF Core 9.0 + `Pomelo.EntityFrameworkCore.MySql` 9.0 |
+| Auth | `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0 + `BCrypt.Net-Next` 4.2 |
+| Documentación | Swashbuckle.AspNetCore 11.0 (`/api-docs`, `/api-docs.json`) |
+| Tests | xUnit 2.9.3, Moq 4.21, EF Core InMemory, `Microsoft.AspNetCore.Mvc.Testing` 10.0 |
 | Cobertura | coverlet (collector + msbuild), umbral **93 % de líneas** |
 | CI | Jenkins + SonarQube |
 
@@ -115,7 +115,7 @@ Contrato detallado de referencia: `backend-node20/endpoints.md` y
 
 ## 5. Build, run y test
 
-Prerrequisitos: **.NET 8 SDK** y acceso a una instancia MySQL/MariaDB con el esquema `game`.
+Prerrequisitos: **.NET 10 SDK** y acceso a una instancia MySQL/MariaDB con el esquema `game`.
 
 ```powershell
 dotnet restore

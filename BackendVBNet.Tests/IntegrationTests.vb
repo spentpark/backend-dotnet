@@ -10,6 +10,7 @@ Imports Microsoft.AspNetCore.Hosting
 Imports Microsoft.AspNetCore.Mvc.Testing
 Imports Microsoft.AspNetCore.TestHost
 Imports Microsoft.EntityFrameworkCore
+Imports Microsoft.EntityFrameworkCore.Infrastructure
 Imports Microsoft.Extensions.Configuration
 Imports Microsoft.Extensions.DependencyInjection
 Imports Microsoft.Extensions.DependencyInjection.Extensions
@@ -61,9 +62,15 @@ Public Class ApiWebFactory
         builder.ConfigureTestServices(
             Sub(services)
                 ' Se sustituye el DbContext MySQL por InMemory.
+                ' EF Core 9 registra la configuracion de opciones como
+                ' IDbContextOptionsConfiguration(Of TContext): si no se elimina
+                ' tambien, Pomelo (registrado en Program) e InMemory quedarían
+                ' aplicados a la vez y DI lanzaría "Only a single database
+                ' provider can be registered".
                 services.RemoveAll(Of DbContextOptions(Of AppDbContext))()
                 services.RemoveAll(Of DbContextOptions)()
                 services.RemoveAll(Of AppDbContext)()
+                services.RemoveAll(Of IDbContextOptionsConfiguration(Of AppDbContext))()
                 services.AddDbContext(Of AppDbContext)(
                     Sub(options) options.UseInMemoryDatabase(_databaseName))
             End Sub)

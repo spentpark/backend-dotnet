@@ -5,7 +5,7 @@ Proyecto de pruebas: [`BackendVBNet.Tests`](BackendVBNet.Tests) (xUnit + Moq + E
 
 ## Requisitos
 
-- .NET SDK 8.0
+- .NET SDK 10.0
 
 ## Comandos
 

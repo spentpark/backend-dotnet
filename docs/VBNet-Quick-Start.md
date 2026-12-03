@@ -12,7 +12,7 @@ cd BackendVBNet
 
 ```powershell
 dotnet --list-sdks
-# debe incluir 8.0.x
+# debe incluir 10.0.x
 ```
 
 ## 3. Configurar base de datos y JWT

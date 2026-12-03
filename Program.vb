@@ -1,5 +1,7 @@
 Imports System
+Imports System.Globalization
 Imports System.IdentityModel.Tokens.Jwt
+Imports System.IO
 Imports System.Linq
 Imports System.Text
 Imports System.Threading.Tasks
@@ -13,8 +15,6 @@ Imports Microsoft.Extensions.DependencyInjection
 Imports Microsoft.Extensions.Hosting
 Imports Microsoft.IdentityModel.Tokens
 Imports Microsoft.OpenApi
-Imports Microsoft.OpenApi.Extensions
-Imports Microsoft.OpenApi.Models
 Imports Swashbuckle.AspNetCore.Swagger
 
 ''' <summary>
@@ -197,10 +197,15 @@ Public Class Program
             Async Function(context As HttpContext) As Task
                 Dim provider = context.RequestServices.GetRequiredService(Of ISwaggerProvider)()
                 Dim document = provider.GetSwagger("v1")
-                Dim json = document.SerializeAsJson(OpenApiSpecVersion.OpenApi3_0)
 
-                context.Response.ContentType = "application/json; charset=utf-8"
-                Await context.Response.WriteAsync(json)
+                ' Microsoft.OpenApi 3.x ya no expone SerializeAsJson: se serializa el
+                ' documento con un OpenApiJsonWriter sobre un StringWriter invariante.
+                Using textWriter As New StringWriter(CultureInfo.InvariantCulture)
+                    document.SerializeAs(OpenApiSpecVersion.OpenApi3_0, New OpenApiJsonWriter(textWriter))
+
+                    context.Response.ContentType = "application/json; charset=utf-8"
+                    Await context.Response.WriteAsync(textWriter.ToString())
+                End Using
             End Function)
     End Sub
 
